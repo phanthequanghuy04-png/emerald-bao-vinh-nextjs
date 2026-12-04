@@ -40,7 +40,7 @@ site uses its built-in local data.
 
 ## Status
 
-Demo accounts use password `123456` for demo only.
+Demo project — demo accounts use password 123456 for testing only.
 
 ## What Changed vs. the Original (Vite version)
 

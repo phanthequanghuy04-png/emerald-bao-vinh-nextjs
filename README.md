@@ -4,6 +4,7 @@ A real estate website for Emerald Bao Vinh, Hoa Chau, Hue City — townhouses
 (3 floors, 256.07 m², 4 bedrooms / 4 bathrooms, land 133–158 m²), booking
 with a 50M VND deposit for a 2% discount, MB Bank loan support up to 70%.
 
+**Live demo:** https://emerald-bao-vinh-nextjs.vercel.app/
 **Live demo (original Vite version):** https://phanthequanghuy04-png.github.io/emerald-bao-vinh/
 **Original repo (Vite + React):** https://github.com/phanthequanghuy04-png/emerald-bao-vinh
 
@@ -41,6 +42,16 @@ site uses its built-in local data.
 ## Status
 
 Demo project — demo accounts use password 123456 for testing only.
+
+## Demo accounts (for demo only)
+
+Built-in local accounts, used when the backend is not running. Sign in with
+the email or the phone number as the login name.
+
+| Role | Login (email or phone) | Password |
+| --- | --- | --- |
+| Admin | admin@emeraldbaovinh.vn (or `admin`) | 123456 |
+| User | test@emeraldbaovinh.vn (or `0900000001`) | 123456 |
 
 ## What Changed vs. the Original (Vite version)
 

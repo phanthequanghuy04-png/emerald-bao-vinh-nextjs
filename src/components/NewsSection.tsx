@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { NEWS_ARTICLES } from '../data/news'
 import { useUi } from '../context/UiContext'
 import { img } from '../lib/assets'
@@ -47,9 +48,11 @@ export default function NewsSection({ limit }: { limit?: number }) {
                 rel="noreferrer"
                 aria-label={`${a.title} — ${t('newsReadOn')} ${a.source}`}
               >
-                <img
+                <Image
                   src={img(a.thumb)}
                   alt={a.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw"
                   loading="lazy"
                   decoding="async"
                   onError={(e) => {

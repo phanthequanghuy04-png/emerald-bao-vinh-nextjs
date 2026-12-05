@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { img } from '../lib/assets'
 import { MAPS_PIN_URL, SITE } from '../data/content'
 import { useUi } from '../context/UiContext'
@@ -15,18 +16,24 @@ export default function Footer() {
             <Link href="/" className="logo-box logo-footer" aria-label="Emerald Bao Vinh — về trang chủ">
               {/* Logo Emerald chữ trắng (logo-dark.png) cho nền footer tối — đúng demo:
                   demo nhúng logo Emerald trắng ở ô này, logo REAL chỉ ở ô logo-real bên dưới. */}
-              <img
-                src={img('logo-dark.png')}
+              <Image
+                src={img('logo-dark.webp')}
                 alt="Logo Emerald Bao Vinh"
+                width={600}
+                height={112}
+                loading="lazy"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none'
                 }}
               />
             </Link>
             <Link href="/" className="logo-box logo-real" aria-label="Emerald Bao Vinh — về trang chủ">
-              <img
-                src={img('logo-real.png')}
+              <Image
+                src={img('logo-real.webp')}
                 alt="Logo REAL — Tạo nên cuộc sống thịnh vượng"
+                width={800}
+                height={410}
+                loading="lazy"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none'
                 }}

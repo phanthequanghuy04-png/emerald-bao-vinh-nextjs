@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import ExploreNav from '../components/ExploreNav'
 import NewsSection from '../components/NewsSection'
 import { AMENITIES } from '../data/content'
@@ -132,25 +133,9 @@ export default function HomePage() {
     return () => window.clearInterval(id)
   }, [paused])
 
-  // Preload slide kế tiếp sau khi trang rảnh (slide đầu đã eager).
-  useEffect(() => {
-    if (reducedMotion.current) return
-    const src = img(HERO_SLIDES[(slide + 1) % HERO_SLIDES.length])
-    const load = () => {
-      const im = new Image()
-      im.src = src
-    }
-    const w = window as unknown as {
-      requestIdleCallback?: (cb: () => void) => number
-      cancelIdleCallback?: (id: number) => void
-    }
-    if (typeof w.requestIdleCallback === 'function') {
-      const id = w.requestIdleCallback(load)
-      return () => w.cancelIdleCallback?.(id)
-    }
-    const id = window.setTimeout(load, 1200)
-    return () => window.clearTimeout(id)
-  }, [slide])
+  // Không preload thủ công nữa: next/image đã phục vụ slide đầu ở kích
+  // thước vừa màn hình (priority) và các slide sau ở dạng lazy responsive —
+  // preload bản gốc 1920w bằng `new Image()` chỉ tải trùng file nặng.
 
   const onHeroTouchStart = (e: React.TouchEvent) => {
     setPaused(true)
@@ -304,15 +289,18 @@ export default function HomePage() {
         {/* Ảnh nền: slide đầu tải ngay, 5 slide sau lazy; chuyển crossfade 350ms. */}
         <div className="hero-slides" aria-hidden="true">
           {HERO_SLIDES.map((f, i) => (
-            <img
+            <Image
               key={f}
               className={i === slide ? 'hero-slide on' : 'hero-slide'}
               src={img(f)}
               alt=""
-              loading={i === 0 ? 'eager' : 'lazy'}
+              fill
+              sizes="100vw"
+              priority={i === 0}
+              loading={i === 0 ? undefined : 'lazy'}
               decoding="async"
-              fetchPriority={i === 0 ? 'high' : undefined}
               draggable={false}
+              style={{ objectFit: 'cover', objectPosition: 'center 42%' }}
             />
           ))}
         </div>
@@ -520,12 +508,13 @@ export default function HomePage() {
 
           <div className="grid2" style={{ marginTop: 44 }}>
             <figure className="reveal-scale">
-              <img
+              <Image
                 className="prod-img"
                 loading="lazy"
                 decoding="async"
-                width="1920"
-                height="1280"
+                width={1600}
+                height={1066}
+                sizes="(max-width: 768px) 100vw, 50vw"
                 src={img('interior-living.webp')}
                 alt="Phối cảnh nội thất phòng khách liền bếp hiện đại trong căn nhà phố Emerald Bao Vinh"
               />
@@ -575,12 +564,13 @@ export default function HomePage() {
           </div>
 
           <figure className="reveal-scale" style={{ marginTop: 44 }}>
-            <img
+            <Image
               className="prod-img"
               loading="lazy"
               decoding="async"
-              width="2048"
-              height="1320"
+              width={1600}
+              height={1032}
+              sizes="(max-width: 768px) 100vw, 50vw"
               src={img('render-riverside.webp')}
               alt="Phối cảnh toàn khu ven sông — shophouse, công viên, sân bóng & mặt nước"
             />

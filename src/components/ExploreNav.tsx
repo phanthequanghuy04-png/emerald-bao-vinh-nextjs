@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { EXPLORE_CARDS } from '../data/content'
 import { useUi } from '../context/UiContext'
 import { img } from '../lib/assets'
@@ -98,9 +99,11 @@ export default function ExploreNav({ current }: { current?: string }) {
                 }}
               >
                 <span className="exc-media" aria-hidden="true">
-                  <img
+                  <Image
                     src={img(card.image)}
                     alt=""
+                    fill
+                    sizes="(max-width: 520px) 100vw, (max-width: 960px) 50vw, 25vw"
                     loading="lazy"
                     decoding="async"
                     onError={(e) => {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import NavLink from './NavLink'
 import { useAuth } from '../context/AuthContext'
@@ -101,9 +102,12 @@ export default function Header() {
               base64 header demo: MSE 128 so với logo-light, 11035 so với logo
               REAL. Dark mode đổi sang logo-dark.png trắng, đúng cách demo đổi
               logo bằng content:url khi dark. */}
-          <img
-            src={img(theme === 'dark' ? 'logo-dark.png' : 'logo-light.png')}
+          <Image
+            src={img(theme === 'dark' ? 'logo-dark.webp' : 'logo-light.webp')}
             alt="Logo Emerald Bao Vinh"
+            width={600}
+            height={112}
+            priority
             onError={(e) => {
               // Logo lỗi (404): ẩn ảnh vỡ, header vẫn còn menu/nút.
               e.currentTarget.style.display = 'none'
